@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>cube.png</file>
+        <file>gras.png</file>
+        <file>transparent_gras.png</file>
+    </qresource>
+</RCC>
