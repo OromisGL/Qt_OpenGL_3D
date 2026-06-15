@@ -241,6 +241,27 @@ void MainWidget::initializeGL()
     program.setUniformValue("grasTexture", 1);
     program.setUniformValue("transparent_gras", 4);
 
+    QVector3D translations[100];  // vec3 reicht: x,y=0,z
+    int index = 0;
+    float offset = 0.1f;
+
+    for(int z = -10; z < 10; z += 2)          // äußerer Loop: Z-Achse
+    {
+        for(int x = -10; x < 10; x += 2)      // innerer Loop: X-Achse
+        {
+            QVector3D translation;
+            translation.setX((float)x + offset);
+            translation.setY(0.0f);            // Gras liegt auf Bodenhöhe
+            translation.setZ((float)z + offset);
+            translations[index++] = translation;
+        }
+    }
+
+    for(unsigned int i = 0; i < 100; i++)
+    {
+        program.setUniformValue(QString("u_offsets[%1]").arg(i).toUtf8().constData(), translations[i]);
+    }
+
     geometries = new GeometryEngine;
 
     // Use QBasicTimer because its faster than QTimer
@@ -332,11 +353,11 @@ void MainWidget::paintGL()
     pGrasTexture->bind(4);
 
     QMatrix4x4 wall;
-    wall.translate(0.0, 0.0,3.0);
-    wall.scale(0.5, 0.5, 0.5);
+    wall.setToIdentity();
 
     program.setUniformValue("mvp_matrix", projection * view * wall);
     program.setUniformValue("m_matrix", wall);
+    program.setUniformValue("time", u_timer.elapsed() / 1000.0f);
     program.setUniformValue("u_useSecond", 4);
     glDisable(GL_CULL_FACE);
     geometries->drawGrasGeometry(&program);

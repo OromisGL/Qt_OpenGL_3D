@@ -82,7 +82,7 @@ GeometryEngine::GeometryEngine()
     aGrasIndexBuffer.create();
     aGrasArrayBuffer.create();
 
-    // Initializes cube geometry and transfers it to VBOs
+    // Initializes geometry and transfers it to VBOs
     initCubeGeometry();
     initPlaneGeometry();
     initLightGeometry();
@@ -124,7 +124,7 @@ void GeometryEngine::drawGrasGeometry(QOpenGLShaderProgram* pProgram)
     pProgram->enableAttributeArray(normalLocation);
     pProgram->setAttributeBuffer(normalLocation, GL_FLOAT, pOffset, 3, sizeof(VertexData));
 
-    glDrawElements(GL_TRIANGLES, 12, GL_UNSIGNED_SHORT, nullptr);
+    glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr, 100);
 }
 
 int GeometryEngine::drawSphere(const float radius, const int nStacks, const int nSlices, QOpenGLBuffer& aSphereArrayBuffer, QOpenGLBuffer& aSphereIndexBuffer)

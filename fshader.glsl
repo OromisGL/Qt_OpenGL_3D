@@ -1,4 +1,6 @@
 
+#version 120
+
 uniform sampler2D texture;
 uniform sampler2D grasTexture;
 uniform sampler2D transparent_gras;
@@ -31,7 +33,6 @@ void main()
         vec4 c = texture2D(transparent_gras, v_texcoord);
         if (c.a < 0.5)
             discard;
-        // gl_FragColor = vec4(v_texcoord, 0.0, 1.0);
         gl_FragColor = vec4(c.rgb, 1.0);
         return;
     } else {
@@ -43,8 +44,6 @@ void main()
     vec3 L = normalize(u_lightPos - v_globalPos);
 
     float diff = max(dot(N,L), 0.0);
-
-    //gl_FragColor= vec4(diff);
 
     vec3 light = vec3(u_ambient) + diff * vec3(1.0, 1.0, 0.8);
     gl_FragColor = vec4(baseColor.rgb * light, 1.0);
